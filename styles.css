@@ -1,0 +1,79 @@
+/* 配置Tailwind自定义工具类 */
+@layer utilities {
+    .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+    }
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    .animate-float-slow {
+        animation: float 8s ease-in-out infinite;
+    }
+    .animate-float-fast {
+        animation: float 4s ease-in-out infinite;
+    }
+    .animate-float-random {
+        animation: float var(--float-duration) ease-in-out infinite;
+    }
+    .star {
+        position: absolute;
+        background-color: white;
+        border-radius: 50%;
+        animation: twinkle var(--twinkle-duration) ease-in-out infinite;
+    }
+    .message {
+        position: absolute;
+        pointer-events: none;
+        z-index: 10;
+        animation: 飘移动画 var(--fly-duration) linear forwards;
+    }
+    .insight-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+}
+
+/* 动画定义 */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes 飘移动画 {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(10deg);
+        opacity: 0;
+    }
+}
+
+/* 天空背景动画 */
+.bg-sky {
+    background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 0%, #fdbb2d 100%);
+    background-size: 400% 400%;
+    animation: sky-animation 15s ease infinite;
+}
+
+@keyframes sky-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+    
